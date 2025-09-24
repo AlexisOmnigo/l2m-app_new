@@ -1,0 +1,127 @@
+<!--<div ng-include="'components/navbar/navbar.html'"></div>-->
+
+<div class="container page-inventaire">
+  <div class="row row-search">
+    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+      <h3 class="titre-page">
+        Inventaire
+      </h3>
+    </div>
+
+    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 small-padding-right">
+      <div class="pull-right">
+        <button type="button" class="btn btn-default" ng-click="editProduit()"><i class="fa fa-plus"></i>&nbsp;Nouveau</button>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 small-padding-left">
+      <form role="form" ng-submit="refreshListe()" name="rechercheProduitForm">
+        <div class="input-group">
+          <span class="input-group-addon" ng-click="refreshListe()"><i class="fa fa-search"></i></span>
+          <input type="text" class="form-control" ng-model="params.search" placeholder="Recherche par SKU ou par Nom"/>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div>
+    <div class="row">
+      <div class="col-sm-6">
+        <pagination
+          total-items="totalItems"
+          ng-model="params.page"
+          items-per-page="params.itemsPerPage"
+          max-size=10
+          class="pagination-sm"
+          boundary-links="true"
+          rotate="false"
+          num-pages="numPages"
+          ng-change="pageChanged();"
+          style="margin-top: 10px; margin-bottom: 0px;">
+        </pagination>
+      </div>
+      <div class="col-sm-6">
+        <div class="row">
+          <div class="col-xs-12">
+            <div class="pull-right">
+              <div>
+                <button class="btn btn-default btn-xs" ui-sref="printing-inventaire">
+                  <i class="glyphicon glyphicon-print"></i>
+                  Impression massive
+                </button>
+              </div>
+              <div>
+                <button class="btn btn-warning btn-xs" ng-click="resetInventory()">
+                  <i class="glyphicon glyphicon-briefcase"></i>
+                  Remettre l'inventaire a zéro
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-xs-12">
+            <span class="label label-info label-nb-produits pull-right">{{ totalItems }} produit(s)<span ng-show="totalItems > 1">s</span></span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <table class="table table-condensed table-bordered table-hover">
+          <tr>
+            <th ng-click="changeSort('sku')">
+              SKU
+              <span class="pull-right">
+                <i ng-show="params.sort == 'sku'" class="fa fa-sort-alpha-asc"></i>
+                <i ng-show="params.sort == '-sku'" class="fa fa-sort-alpha-desc"></i>
+              </span>
+            </th>
+            <th ng-click="changeSort('nom')">
+              Nom
+              <span class="pull-right">
+                <i ng-show="params.sort == 'nom'" class="fa fa-sort-alpha-asc"></i>
+                <i ng-show="params.sort == '-nom'" class="fa fa-sort-alpha-desc"></i>
+              </span>
+            </th>
+            <!--<th>Description</th>-->
+            <th class="text-center">Page</th>
+            <th class="text-center">Prix</th>
+            <th ng-click="changeSort('qte.' + getCurrentUser().entrepot + '.stock')" class="text-center">
+              Qte {{ getCurrentUser().entrepot | uppercase }}
+              <span class="pull-right">
+                <i ng-show="params.sort == 'qte.' + getCurrentUser().entrepot + '.stock'" class="fa fa-sort-alpha-asc"></i>
+                <i ng-show="params.sort == '-qte.' + getCurrentUser().entrepot + '.stock'" class="fa fa-sort-alpha-desc"></i>
+              </span>
+            </th>
+            <th class="text-center">Dispo</th>
+            <th>Action</th>
+          </tr>
+          <tr ng-repeat="produit in produits">
+            <td>{{ produit.sku }}</td>
+            <td>
+              <span>{{ produit.nom }}</span>
+              <span class="pull-right"><img style="width: 25px !important;" ng-src="{{ produit._fournisseur.logo }}" title="{{ produit._fournisseur.nom }}"/></span>
+            </td>
+            <td class="text-center">{{ produit.page }}</td>
+            <td class=text-right>{{ produit.prix | number:2 }}</td>
+            <td class="text-center">{{ produit.qte[getCurrentUser().entrepot].stock + 0}}</td>
+            <td class="text-center">{{ produit.qte[getCurrentUser().entrepot].stock - produit.qte[getCurrentUser().entrepot].pret }}</td>
+            <td style="width:112px;">
+              <button type="button" class="btn btn-xs btn-default" ng-click="editProduit(produit)" title="Modifier"><i class="fa fa-edit"></i></button>
+              <button type="button" class="btn btn-xs btn-default" ng-click="deleteProduit(produit.sku, produit, $index)" title="Effacer"><i class="fa fa-trash"></i></button>
+              <button type="button" class="btn btn-xs btn-default" ng-click="printProduit(produit)" title="Imprimer"><i class="glyphicon glyphicon-print"></i></button>
+              <button ng-show=" produit.qte[getCurrentUser().entrepot].stock - produit.qte[getCurrentUser().entrepot].pret != (produit.qte[getCurrentUser().entrepot].stock + 0) "
+                      type="button" class="btn btn-xs btn-default" ng-click="showPrets(produit)" title="Voir prêt"><i class="fa fa-question"></i></button>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer"></div>
+

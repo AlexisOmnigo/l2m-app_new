@@ -1,0 +1,32 @@
+<!--<div ng-include="'components/navbar/navbar.html'"></div>-->
+
+<div class="container">
+  <div ng-include="'components/clientbar/clientbar.html'"></div>
+
+  <div class="view" ng-show="getClientActif()._id">
+    <table class="table table-condensed table-hover table-bordered" ng-show="notes.length">
+      <tr>
+        <th class="col-md-1">Date</th>
+        <th class="col-md-8">Description</th>
+        <th class="col-md-2">Cr&eacute;ateur</th>
+        <th class="col-md-1 text-center">Action</th>
+      </tr>
+      <tr ng-repeat="note in notes">
+        <td>{{ note.dateCree | date : 'dd-MM-yyyy' }}</td>
+        <td>{{ note.description }}</td>
+        <td>{{ note.createur }}</td>
+        <td class="col-md-1 text-center">
+          <button type="button" class="btn btn-xs btn-default" ng-click="editNote(note)" title="Modifier"><i class="fa fa-edit"></i></button>
+          <button type="button" class="btn btn-xs btn-default" ng-click="deleteNote(note.description, note)" title="Effacer"><i class="fa fa-trash"></i></button>
+          <button type="button" class="btn btn-xs btn-default" ng-click="emailNote(note)" title="Envoyer par courriel"><i class="fa fa-mail-forward"></i></button>
+        </td>
+      </tr>
+    </table>
+
+    <hr/>
+    <p>
+      <button type="button" class="btn btn-default" ng-click="editNote(null)"><i class="fa fa-plus"></i>&nbsp;Nouvelle note</button>
+    </p>
+  </div>
+
+</div>

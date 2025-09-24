@@ -1,0 +1,28 @@
+<div class="modal-header">
+  <h3>Contact</h3>
+</div>
+
+<form role="form" ng-submit="save(escompte)" name="editEscompteForm">
+  <div class="modal-body">
+    <div class="form-group">
+      <label for="escompte._fournisseur">Nom du fournisseur</label>
+      <select ng-model="escompte._fournisseur" ng-options="fournisseur.nom for fournisseur in fournisseurs track by fournisseur._id" class="form-control" id="escompte._fournisseur" required></select>
+      <!--<input type="text" class="form-control" ng-model="contact.prenom" id="contact.prenom"/>-->
+    </div>
+    <div class="form-group">
+      <label for="escompte._fournisseur"># Client</label>
+      <input type="text" class="form-control" ng-model="escompte.numero" id="escompte.numero" required/>
+    </div>
+    <div class="form-group">
+      <label for="escompte._fournisseur"># Escompte</label>
+      <input type="text" class="form-control" ng-model="escompte.escompte" id="escompte.escompte"/>
+    </div>
+
+  </div>
+
+  <div class="modal-footer">
+    <input type="submit" class="btn btn-primary" ng-disabled="editEscompteForm.$invalid" value="Enregistrer"/>
+    <button type="button" class="btn btn-default" ng-click="cancel()">Annuler</button>
+  </div>
+
+</form>

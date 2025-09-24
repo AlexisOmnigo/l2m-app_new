@@ -1,0 +1,73 @@
+<div class="modal-header">
+  <h3>Recherche de client</h3>
+</div>
+
+<form role="form" ng-submit="recherche(search)" name="editClientForm">
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-lg-3" style="padding-right:0">
+        <input class="form-control no-margin" ng-model="search.numCompte" placeholder="# de client" type="text"/>
+      </div>
+    </div>
+    <div class="row" >
+      <div class="col-lg-5" style="padding-right:0">
+        <input class="form-control no-margin" ng-model="search.nom" placeholder="Nom" type="text"/>
+      </div>
+      <div class="col-lg-4" style="padding-right:0">
+        <input  class="form-control no-margin" ng-model="search.ville" placeholder="Ville" type="text"/>
+      </div>
+      <div class="col-lg-3" >
+        <input  class="form-control no-margin" ng-model="search.codePostal" placeholder="Code postal" type="text"/>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-3" style="padding-right:0">
+        <input  class="form-control no-margin" ng-model="search.telephone" placeholder="Téléphone" type="text"/>
+      </div>
+      <div class="col-lg-6" style="padding-right:0">
+        <select class="form-control no-margin" ng-model="search.banniere" placeholder="Bannière"
+                ng-options="banniere._id as banniere.nom for banniere in bannieres"></select>
+      </div>
+      <div class="col-lg-3" >
+        <select class="form-control no-margin" ng-options="vendeur._id as vendeur.nom for vendeur in search.vendeurs" ng-model="search.vendeur" ></select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-3" style="padding-right:0">
+        <input class="form-control no-margin" ng-model="search.contact.nom" placeholder="Contact : Nom" type="text"/>
+      </div>
+      <div class="col-lg-3" style="padding-right:0">
+        <input class="form-control no-margin" ng-model="search.contact.prenom" placeholder="Contact : Prénom" type="text"/>
+      </div>
+      <div class="col-lg-3" style="padding-right:0">
+        <input class="form-control no-margin" ng-model="search.contact.cellulaire" placeholder="Contact : Cellulaire" type="text"/>
+      </div>
+      <div class="col-lg-3" >
+        <button type="submit" class="btn btn-info pull-right">GO!</button>
+      </div>
+    </div>
+  </div>
+</form>
+<div ng-show="clients.length">
+  <br/>
+  <table class="table table-condensed table-hover">
+    <tr>
+      <th>Nom du client</th>
+      <th>Adresse</th>
+      <th></th>
+    </tr>
+    <tr ng-repeat="client in clients">
+      <td>{{ client.nom }}</td>
+      <td>{{ client.adresse }}</td>
+      <td>
+        <a ui-sref="clients({ id: client._id })" ng-click="close()" class="btn btn-default btn-sm"><i class="fa fa-check"></i></a>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<div class="modal-footer">
+  <button type="button" class="btn btn-default" ng-click="cancel()">Annuler</button>
+</div>
+
+

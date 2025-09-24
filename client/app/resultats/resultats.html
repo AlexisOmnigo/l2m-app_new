@@ -1,0 +1,155 @@
+<div class="container" ng-init="init()" xmlns="http://www.w3.org/1999/html">
+  <div ng-include="'components/clientbar/clientbar.html'"></div>
+
+  <div class="view">
+    <div class="row">
+      <div class="col-lg-6 col-md-8 col-sm-12 col-xs-12"> <span>Choisir un fournisseur: </span>
+      </div>
+      <div class="col-lg-6 col-md-8 col-sm-12 col-xs-12"> <span>Choisir une date: </span>
+      </div>
+    </div>
+
+  </div>
+  <div class="view">
+
+
+    <div class="row">
+      <div class="col-lg-6 col-md-8 col-sm-12 col-xs-12">
+        <div>
+          <select class="form-control" ng-model="MyYearGraph" ng-options="item.value as item.value for item in items" ng-init="MyYearGraph=items[0].value"  style="width:20%"></select>
+        </div>
+
+        <div id="radioFourn" class="btn-group">
+          <label class="btn btn-primary" ng-model="radioModel" btn-radio="'Trimark Sportswear'">Trimark</label>
+          <label class="btn btn-primary" ng-model="radioModel" btn-radio="'Bullet'">Bullet</label>
+          <label class="btn btn-primary" ng-model="radioModel" btn-radio="'Leed\'s'">Leed's</label>
+        </div>
+        <br/><br/>
+        <button ng-click="getStuffForGraph();">Afficher le graphique</button>
+      </div>
+      <div class="col-lg-6 col-md-8 col-sm-12 col-xs-12">
+        <!--<span class="dropdown" dropdown on-toggle="toggled(open)">-->
+        <select class="form-control" name="" id="" ng-model="MyMonth" style="width:20%">
+          <option value="Jan">Janvier</option>
+          <option value="Feb">Fevrier</option>
+          <option value="Mar">Mars</option>
+          <option value="Apr">Avril</option>
+          <option value="May">Mai</option>
+          <option value="Jun">Juin</option>
+          <option value="Jul">Juillet</option>
+          <option value="Aug">Aout</option>
+          <option value="Sep">Septembre</option>
+          <option value="Oct">Octobre</option>
+          <option value="Nov">Novembre</option>
+          <option value="Dec">Decembre</option>
+        </select>
+        <select class="form-control" ng-model="MyYear" ng-options="item.value as item.value for item in items" ng-init="MyYear=items[0].value"  style="width:20%"></select>
+        <br/><button ng-click="getStuffForTableau();">Afficher le tableau</button>
+      </div>
+    </div>
+    </br>
+
+    <div class="row">
+      <!--button class="btn btn-default" ng-click="upload()">Charger</button-->
+      <ul>
+        <li ng-repeat="item in uploader.queue | limitTo:1">
+          <button class="btn btn-default" ng-disabled="isUploading" ng-click="upload()">{{uploadButtonText || 'Charger'}}</button>
+        </li>
+      </ul>
+    </div>
+    <div class="row" id="graph">
+      <div google-chart chart="chartObject"></div>
+    </div>
+    <div class="row" id="excel" ng-show="afficherGrid">
+      <table class="table table-bordered">
+        <thead>
+        <tr>
+          <th>{{Year}}-{{Month}}</th>
+        </tr>
+        <tr>
+          <th>Fournisseur</th>
+          <th>{{Month}}-{{Year}}</th>
+          <th>{{Month}}-{{Year -1}}</th>
+          <th>%</th>
+          <th>YTD</th>
+          <th>LYTD</th>
+          <th>%</th>
+          <th>Fiscal Year {{Year -1}}</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr ng-repeat="ligne in fullData" ng-switch="Month">
+          <td>{{ligne[1].FournisseurId.nom}}</td>
+          <td>{{ligne[1][Month]}}</td>
+          <td>{{ligne[0][Month]}}</td>
+          <td>{{((ligne[1][Month] - ligne[0][Month])/ligne[1][Month])*100 | number:2}}%</td>
+          <!--<td>{{ligne[0]._ytd}}</td>-->
+          <!--<td>{{ligne[1]._pytd}}</td>-->
+          <td ng-switch-when="Jan">{{(ligne[1]['Jan'])}}</td>
+          <td ng-switch-when="Jan">{{(ligne[0]['Jan'])}}</td>
+          <td ng-switch-when="Jan">{{((ligne[1]['Jan'])-(ligne[0]['Jan']))/(ligne[1]['Jan'])*100 | number:2}}</td>
+          <td ng-switch-when="Jan">{{ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan']+ligne[0]['May'] +ligne[0]['Jun'] + ligne[0]['Jul'] + ligne[0]['Aug'] + ligne[0]['Sep'] + ligne[0]['Oct'] + ligne[0]['Nov'] + ligne[0]['Dec']}}</td>
+
+          <td ng-switch-when="Feb">{{(ligne[1]['Feb'] + ligne[1]['Jan'])}}</td>
+          <td ng-switch-when="Feb">{{(ligne[0]['Feb'] + ligne[0]['Jan'])}}</td>
+          <td ng-switch-when="Feb">{{((ligne[1]['Feb']+ligne[1]['Jan'])-(ligne[0]['Feb']+ligne[0]['Jan']))/(ligne[1]['Feb']+ligne[1]['Jan'])*100 | number:2}}</td>
+          <td ng-switch-when="Feb">{{ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan']+ligne[0]['May'] +ligne[0]['Jun'] + ligne[0]['Jul'] + ligne[0]['Aug'] + ligne[0]['Sep'] + ligne[0]['Oct'] + ligne[0]['Nov'] + ligne[0]['Dec']}}</td>
+
+          <td ng-switch-when="Mar">{{(ligne[1]['Mar'] + ligne[1]['Feb'] + ligne[1]['Jan'])}}</td>
+          <td ng-switch-when="Mar">{{(ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan'])}}</td>
+          <td ng-switch-when="Mar">{{((ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])-(ligne[0]['Mar']+ligne[0]['Feb']+ligne[0]['Jan']))/(ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])*100 | number:2}}</td>
+          <td ng-switch-when="Mar">{{ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan']+ligne[0]['May'] +ligne[0]['Jun'] + ligne[0]['Jul'] + ligne[0]['Aug'] + ligne[0]['Sep'] + ligne[0]['Oct'] + ligne[0]['Nov'] + ligne[0]['Dec']}}</td>
+
+          <td ng-switch-when="Apr">{{(ligne[1]['Apr'] +ligne[1]['Mar'] + ligne[1]['Feb'] + ligne[1]['Jan'])}}</td>
+          <td ng-switch-when="Apr">{{(ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan'])}}</td>
+          <td ng-switch-when="Apr">{{((ligne[1]['Apr']+ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])-(ligne[0]['Apr']+ligne[0]['Mar']+ligne[0]['Feb']+ligne[0]['Jan']))/(ligne[1]['Apr']+ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])*100 | number:2}}</td>
+          <td ng-switch-when="Apr">{{ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan']+ligne[0]['May'] +ligne[0]['Jun'] + ligne[0]['Jul'] + ligne[0]['Aug'] + ligne[0]['Sep'] + ligne[0]['Oct'] + ligne[0]['Nov'] + ligne[0]['Dec']}}</td>
+
+          <td ng-switch-when="May">{{(ligne[1]['May']+ligne[1]['Apr'] +ligne[1]['Mar'] + ligne[1]['Feb'] + ligne[1]['Jan'])}}</td>
+          <td ng-switch-when="May">{{(ligne[0]['May']+ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan'])}}</td>
+          <td ng-switch-when="May">{{((ligne[1]['May']+ligne[1]['Apr']+ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])-(ligne[0]['May']+ligne[0]['Apr']+ligne[0]['Mar']+ligne[0]['Feb']+ligne[0]['Jan']))/(ligne[1]['May']+ligne[1]['Apr']+ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])*100 | number:2}}</td>
+          <td ng-switch-when="May">{{ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan']+ligne[0]['May'] +ligne[0]['Jun'] + ligne[0]['Jul'] + ligne[0]['Aug'] + ligne[0]['Sep'] + ligne[0]['Oct'] + ligne[0]['Nov'] + ligne[0]['Dec']}}</td>
+
+          <td ng-switch-when="Jun">{{(ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr'] +ligne[1]['Mar'] + ligne[1]['Feb'] + ligne[1]['Jan'])}}</td>
+          <td ng-switch-when="Jun">{{(ligne[0]['Jun']+ligne[0]['May']+ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan'])}}</td>
+          <td ng-switch-when="Jun">{{((ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr']+ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])-(ligne[0]['Jun']+ligne[0]['May']+ligne[0]['Apr']+ligne[0]['Mar']+ligne[0]['Feb']+ligne[0]['Jan']))/(ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr']+ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])*100 | number:2}}</td>
+          <td ng-switch-when="Jun">{{ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan']+ligne[0]['May'] +ligne[0]['Jun'] + ligne[0]['Jul'] + ligne[0]['Aug'] + ligne[0]['Sep'] + ligne[0]['Oct'] + ligne[0]['Nov'] + ligne[0]['Dec']}}</td>
+
+          <td ng-switch-when="Jul">{{(ligne[1]['Jul']+ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr'] +ligne[1]['Mar'] + ligne[1]['Feb'] + ligne[1]['Jan'])}}</td>
+          <td ng-switch-when="Jul">{{(ligne[0]['Jul']+ligne[0]['Jun']+ligne[0]['May']+ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan'])}}</td>
+          <td ng-switch-when="Jul">{{((ligne[1]['Jul']+ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr']+ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])-(ligne[0]['Jul']+ligne[0]['Jun']+ligne[0]['May']+ligne[0]['Apr']+ligne[0]['Mar']+ligne[0]['Feb']+ligne[0]['Jan']))/(ligne[1]['Jul']+ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr']+ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])*100 | number:2}}</td>
+          <td ng-switch-when="Jul">{{ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan']+ligne[0]['May'] +ligne[0]['Jun'] + ligne[0]['Jul'] + ligne[0]['Aug'] + ligne[0]['Sep'] + ligne[0]['Oct'] + ligne[0]['Nov'] + ligne[0]['Dec']}}</td>
+
+          <td ng-switch-when="Aug">{{(ligne[1]['Aug']+ligne[1]['Jul']+ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr'] +ligne[1]['Mar'] + ligne[1]['Feb'] + ligne[1]['Jan'])}}</td>
+          <td ng-switch-when="Aug">{{(ligne[0]['Aug']+ligne[0]['Jul']+ligne[0]['Jun']+ligne[0]['May']+ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan'])}}</td>
+          <td ng-switch-when="Aug">{{((ligne[1]['Aug']+ligne[1]['Jul']+ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr']+ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])-(ligne[0]['Aug']+ligne[0]['Jul']+ligne[0]['Jun']+ligne[0]['May']+ligne[0]['Apr']+ligne[0]['Mar']+ligne[0]['Feb']+ligne[0]['Jan']))/(ligne[1]['Aug']+ligne[1]['Jul']+ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr']+ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])*100 | number:2}}</td>
+          <td ng-switch-when="Aug">{{ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan']+ligne[0]['May'] +ligne[0]['Jun'] + ligne[0]['Jul'] + ligne[0]['Aug'] + ligne[0]['Sep'] + ligne[0]['Oct'] + ligne[0]['Nov'] + ligne[0]['Dec']}}</td>
+
+          <td ng-switch-when="Sep">{{(ligne[1]['Sep']+ligne[1]['Aug']+ligne[1]['Jul']+ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr'] +ligne[1]['Mar'] + ligne[1]['Feb'] + ligne[1]['Jan'])}}</td>
+          <td ng-switch-when="Sep">{{(ligne[0]['Sep']+ligne[0]['Aug']+ligne[0]['Jul']+ligne[0]['Jun']+ligne[0]['May']+ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan'])}}</td>
+          <td ng-switch-when="Sep">{{((ligne[1]['Sep']+ligne[1]['Aug']+ligne[1]['Jul']+ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr']+ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])-(ligne[0]['Sep']+ligne[0]['Aug']+ligne[0]['Jul']+ligne[0]['Jun']+ligne[0]['May']+ligne[0]['Apr']+ligne[0]['Mar']+ligne[0]['Feb']+ligne[0]['Jan']))/(ligne[1]['Sep']+ligne[1]['Aug']+ligne[1]['Jul']+ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr']+ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])*100 | number:2}}</td>
+          <td ng-switch-when="Sep">{{ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan']+ligne[0]['May'] +ligne[0]['Jun'] + ligne[0]['Jul'] + ligne[0]['Aug'] + ligne[0]['Sep'] + ligne[0]['Oct'] + ligne[0]['Nov'] + ligne[0]['Dec']}}</td>
+
+          <td ng-switch-when="Oct">{{(ligne[1]['Oct']+ligne[1]['Sep']+ligne[1]['Aug']+ligne[1]['Jul']+ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr'] +ligne[1]['Mar'] + ligne[1]['Feb'] + ligne[1]['Jan'])}}</td>
+          <td ng-switch-when="Oct">{{(ligne[0]['Oct']+ligne[0]['Sep']+ligne[0]['Aug']+ligne[0]['Jul']+ligne[0]['Jun']+ligne[0]['May']+ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan'])}}</td>
+          <td ng-switch-when="Oct">{{((ligne[1]['Oct']+ligne[1]['Sep']+ligne[1]['Aug']+ligne[1]['Jul']+ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr']+ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])-(ligne[0]['Oct']+ligne[0]['Sep']+ligne[0]['Aug']+ligne[0]['Jul']+ligne[0]['Jun']+ligne[0]['May']+ligne[0]['Apr']+ligne[0]['Mar']+ligne[0]['Feb']+ligne[0]['Jan']))/(ligne[1]['Oct']+ligne[1]['Sep']+ligne[1]['Aug']+ligne[1]['Jul']+ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr']+ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])*100 | number:2}}</td>
+          <td ng-switch-when="Oct">{{ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan']+ligne[0]['May'] +ligne[0]['Jun'] + ligne[0]['Jul'] + ligne[0]['Aug'] + ligne[0]['Sep'] + ligne[0]['Oct'] + ligne[0]['Nov'] + ligne[0]['Dec']}}</td>
+
+          <td ng-switch-when="Nov">{{(ligne[1]['Nov']+ligne[1]['Oct']+ligne[1]['Sep']+ligne[1]['Aug']+ligne[1]['Jul']+ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr'] +ligne[1]['Mar'] + ligne[1]['Feb'] + ligne[1]['Jan'])}}</td>
+          <td ng-switch-when="Nov">{{(ligne[0]['Nov']+ligne[0]['Oct']+ligne[0]['Sep']+ligne[0]['Aug']+ligne[0]['Jul']+ligne[0]['Jun']+ligne[0]['May']+ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan'])}}</td>
+          <td ng-switch-when="Nov">{{((ligne[1]['Nov']+ligne[1]['Oct']+ligne[1]['Sep']+ligne[1]['Aug']+ligne[1]['Jul']+ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr']+ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])-(ligne[0]['Nov']+ligne[0]['Oct']+ligne[0]['Sep']+ligne[0]['Aug']+ligne[0]['Jul']+ligne[0]['Jun']+ligne[0]['May']+ligne[0]['Apr']+ligne[0]['Mar']+ligne[0]['Feb']+ligne[0]['Jan']))/(ligne[1]['Nov']+ligne[1]['Oct']+ligne[1]['Sep']+ligne[1]['Aug']+ligne[1]['Jul']+ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr']+ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])*100 | number:2}}</td>
+          <td ng-switch-when="Nov">{{ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan']+ligne[0]['May'] +ligne[0]['Jun'] + ligne[0]['Jul'] + ligne[0]['Aug'] + ligne[0]['Sep'] + ligne[0]['Oct'] + ligne[0]['Nov'] + ligne[0]['Dec']}}</td>
+
+          <td ng-switch-when="Dec">{{(ligne[1]['Dec']+ligne[1]['Nov']+ligne[1]['Oct']+ligne[1]['Sep']+ligne[1]['Aug']+ligne[1]['Jul']+ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr'] +ligne[1]['Mar'] + ligne[1]['Feb'] + ligne[1]['Jan'])}}</td>
+          <td ng-switch-when="Dec">{{(ligne[0]['Dec']+ligne[0]['Nov']+ligne[0]['Oct']+ligne[0]['Sep']+ligne[0]['Aug']+ligne[0]['Jul']+ligne[0]['Jun']+ligne[0]['May']+ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan'])}}</td>
+          <td ng-switch-when="Dec">{{((ligne[1]['Dec']+ligne[1]['Nov']+ligne[1]['Oct']+ligne[1]['Sep']+ligne[1]['Aug']+ligne[1]['Jul']+ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr']+ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])-(ligne[0]['Dec']+ligne[0]['Nov']+ligne[0]['Oct']+ligne[0]['Sep']+ligne[0]['Aug']+ligne[0]['Jul']+ligne[0]['Jun']+ligne[0]['May']+ligne[0]['Apr']+ligne[0]['Mar']+ligne[0]['Feb']+ligne[0]['Jan']))/(ligne[1]['Dec']+ligne[1]['Nov']+ligne[1]['Oct']+ligne[1]['Sep']+ligne[1]['Aug']+ligne[1]['Jul']+ligne[1]['Jun']+ligne[1]['May']+ligne[1]['Apr']+ligne[1]['Mar']+ligne[1]['Feb']+ligne[1]['Jan'])*100 | number:2}}</td>
+          <td ng-switch-when="Dec">{{ligne[0]['Apr'] +ligne[0]['Mar'] + ligne[0]['Feb'] + ligne[0]['Jan']+ligne[0]['May'] +ligne[0]['Jun'] + ligne[0]['Jul'] + ligne[0]['Aug'] + ligne[0]['Sep'] + ligne[0]['Oct'] + ligne[0]['Nov'] + ligne[0]['Dec']}}</td>
+
+
+        </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

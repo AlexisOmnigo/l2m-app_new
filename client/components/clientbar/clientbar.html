@@ -1,0 +1,41 @@
+<div class="page-clientbar" ng-controller="ClientbarCtrl">
+  <div class="row">
+    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+      <h3 class="titre-page">{{ nom }}</h3>
+    </div>
+
+    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 small-padding-right">
+      <div class="pull-right">
+        <button type="button" class="btn btn-default" ng-click="newClient()"><i class="fa fa-plus"></i>&nbsp;Nouveau</button>
+        <button type="button" class="btn btn-default" ng-click="rechercheAvancee()"><i class="fa fa-search"></i>&nbsp;Avanc&eacute;e</button>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 small-padding-left">
+      <form role="form" ng-submit="refreshListe()" name="editProduitForm">
+        <div class="input-group">
+          <span class="input-group-addon" ng-click="refreshListe()"><i class="fa fa-search"></i></span>
+          <!--<input type="text" class="form-control" ng-model="params.search" placeholder="Recherche par nom de client"/>-->
+          <input type="text" class="form-control" ng-model="search.nom" placeholder="Recherche par nom de client"
+                 typeahead="client.nom for client in getClients($viewValue) | filter:$viewValue"
+                 typeahead-wait-ms="500" typeahead-on-select="selectClient($item)" typeahead-editable="false"
+            />
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="client-menu" ng-show="id">
+    <ul class="nav nav-tabs">
+      <li role="presentation" ui-sref-active="active"><a ui-sref="clients({ id: id })"><i class="fa fa-list-alt"></i>&nbsp;Infos</a></li>
+
+      <li ng-if="getClientActif().active" role="presentation" ui-sref-active="active"><a href="javascript:void(0)" ng-disabled="getClientActif().active" ui-sref="prets({ id: id })"><i class="fa fa-thumbs-o-up"></i>&nbsp;Pr&ecirc;ts</a></li>
+      <li ng-if="!getClientActif().active" class="disabled" disabled role="presentation" ><a><i class="fa fa-thumbs-o-up"></i>&nbsp;Pr&ecirc;ts</a></li>
+
+      <li role="presentation" ui-sref-active="active"><a ng-disabled="activeClient" ui-sref="escomptes({ id: id })"><i class="fa fa-compress"></i>&nbsp;Fournisseurs</a></li>
+      <li role="presentation" ui-sref-active="active"><a ui-sref="notes({ id: id })"><i class="fa fa-list"></i>&nbsp;Notes({{getClientActif()._notes.length}})</a></li>
+      <li role="presentation" ui-sref-active="active"><a ui-sref="contacts({ id: id })"><i class="fa fa-user"></i>&nbsp;Contacts</a></li>
+      <li role="presentation" ui-sref-active="active"><a ui-sref="resultats({ id: id })"><i class="fa fa-dollar"></i>&nbsp;R&eacute;sultats</a></li>
+    </ul>
+  </div>
+</div>

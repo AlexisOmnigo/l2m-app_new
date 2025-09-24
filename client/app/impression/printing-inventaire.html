@@ -1,0 +1,202 @@
+<div class="container page-inventaire">
+  <div class="row" style="height: 100%">
+    <div class="col-xs-4">
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="row">
+            <div class="col-xs-12">
+              <h3>Inventaire - Impression</h3>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-12">
+              <form role="form" ng-submit="refreshListe()" name="rechercheProduitForm">
+                <div class="input-group">
+                  <span class="input-group-addon" ng-click="refreshListe()"><i class="fa fa-search"></i></span>
+                  <input type="text" class="form-control" ng-model="params.search" placeholder="Recherche par SKU ou par Nom"/>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xs-8 clearfix" style="height: 90px;">
+      <div class="panel panel-default" style="height: 55%; margin-bottom: 0">
+        <div class="panel-body" style="height: 100%; padding:10px">
+          <!--<div class="row" style="padding-bottom: 4px;border-bottom: 1px solid lightgrey">-->
+            <!--<div class="col-xs-2">-->
+              <!--<strong>-->
+                <!--Sélection:-->
+              <!--</strong>-->
+            <!--</div>-->
+            <!--<div class="col-xs-6">-->
+              <!--<form class="row form-inline">-->
+                <!--<fieldset>-->
+                <!--<span class="col-xs-3 small-padding-right">-->
+                  <!--De la page-->
+                <!--</span>-->
+                <!--<span class="col-xs-3">-->
+                  <!--<input type="number" class="form-control input-sm"-->
+                         <!--ng-model="startPage" ng-init="startPage = 1" style="width:100%">-->
+                <!--</span>-->
+                <!--<span class="col-xs-2 small-padding-right">-->
+                  <!--Jusqu'à-->
+                <!--</span>-->
+                <!--<span class="col-xs-3">-->
+                  <!--<input type="number" class="form-control input-sm"-->
+                         <!--ng-model="endPage" style="width:100%">-->
+                <!--</span>-->
+                <!--</fieldset>-->
+              <!--</form>-->
+            <!--</div>-->
+            <!--<div class="col-xs-4">-->
+              <!--<div  class="btn-group btn-group-sm">-->
+                <!--<button class="btn btn-sm btn-primary" ng-click="selectAll()">Tous</button>-->
+                <!--<button class="btn btn-sm btn-primary" ng-click="selectCurrent()">Active</button>-->
+                <!--<button class="btn btn-sm btn-primary" ng-click="selectRange()">Écart</button>-->
+                <!--<button class="btn btn-sm btn-primary" ng-click="selectNone()">Aucun</button>-->
+              <!--</div>-->
+            <!--</div>-->
+          <!--</div>-->
+
+          <div class="row" style="padding-top:4px">
+            <div class="col-xs-2">
+              <strong>
+                Catalogue:
+              </strong>
+            </div>
+            <div class="col-xs-6">
+              <form class="row form-inline">
+                <fieldset>
+                <span class="col-xs-3 small-padding-right">
+                  De la page
+                </span>
+                <span class="col-xs-3">
+                  <input type="number" class="form-control input-sm"
+                         ng-model="params.startPage" style="width:100%">
+                </span>
+                <span class="col-xs-2 small-padding-right">
+                  Jusqu'à
+                </span>
+                <span class="col-xs-3">
+                  <input type="number" class="form-control input-sm"
+                         ng-model="params.endPage" style="width:100%">
+                </span>
+                </fieldset>
+              </form>
+            </div>
+            <div class="col-md-4">
+              <div class="btn-group btn-group-sm">
+                <label class="btn btn-sm btn-primary" ng-change="refreshListe(true)"
+                       ng-model="params.dispo" btn-radio="'tous'">Tous</label>
+                <label class="btn btn-primary" ng-change="refreshListe(true)"
+                       ng-model="params.dispo" btn-radio="'dispo'">Disponibles</label>
+              </div>
+              <button class="btn btn-sm btn-default" ng-click="refreshListe(true)">Rechercher</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-xs-12">
+      <div class="btn-group">
+        <label class="btn btn-primary" ng-repeat="fournisseur in fournisseurs"
+               ng-model="fournisseur.selected" btn-checkbox
+               ng-bind="fournisseur.nom" ng-change="refreshListe();"></label>
+      </div>
+    </div>
+  </div>
+
+
+  <div ng-show="true">
+    <div class="row">
+      <div class="col-sm-8">
+        <pagination
+          total-items="totalItems"
+          ng-model="params.page"
+          items-per-page="params.itemsPerPage"
+          max-size=10
+          class="pagination-sm"
+          boundary-links="true"
+          rotate="false"
+          num-pages="numPages"
+          ng-change="refreshListe(true);"
+          style="margin-top: 10px; margin-bottom: 0px;">
+        </pagination>
+      </div>
+      <div class="col-sm-4">
+        <span class=" pull-right" style="margin-top:10px">
+          <span class="label label-info" style="font-size:90%">
+            {{ totalItems }} produit<span ng-show="totalItems > 1">s</span>
+          </span>
+          <button class="btn btn-xs btn-success" ng-click="preparePrint('Êtes vous certain', '')">
+            <i class="glyphicon glyphicon-print"></i>
+          </button>
+        </span>
+
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <table class="table table-condensed table-bordered table-hover">
+          <tr>
+            <th ng-click="changeSort('sku')">
+              SKU
+              <span class="pull-right">
+                <i ng-show="params.sort == 'sku'" class="fa fa-sort-alpha-asc"></i>
+                <i ng-show="params.sort == '-sku'" class="fa fa-sort-alpha-desc"></i>
+              </span>
+            </th>
+            <th ng-click="changeSort('nom')">
+              Nom
+              <span class="pull-right">
+                <i ng-show="params.sort == 'nom'" class="fa fa-sort-alpha-asc"></i>
+                <i ng-show="params.sort == '-nom'" class="fa fa-sort-alpha-desc"></i>
+              </span>
+            </th>
+            <!--<th>Description</th>-->
+            <th class="text-center">Page</th>
+            <th class="text-center">Prix</th>
+            <th ng-click="changeSort('qte.' + getCurrentUser().entrepot + '.stock')" class="text-center">
+              Qte {{ getCurrentUser().entrepot | uppercase }}
+              <span class="pull-right">
+                <i ng-show="params.sort == 'qte.' + getCurrentUser().entrepot + '.stock'" class="fa fa-sort-alpha-asc"></i>
+                <i ng-show="params.sort == '-qte.' + getCurrentUser().entrepot + '.stock'" class="fa fa-sort-alpha-desc"></i>
+              </span>
+            </th>
+            <th class="text-center">Dispo</th>
+            <th>Imprimer ?</th>
+          </tr>
+          <tr ng-repeat="produit in fetchProduits()" class="noselect" multi-check-group
+              ng-click="produit.doPrint = !produit.doPrint; setStoredValue($index, produit.doPrint)">
+            <td>{{ produit.sku }}</td>
+            <td>
+              <span>{{ produit.nom }}</span>
+              <span class="pull-right"><img style="width: 25px !important;" ng-src="{{ produit._fournisseur.logo }}" title="{{ produit._fournisseur.nom }}"/></span>
+            </td>
+            <td class="text-center">{{ produit.page }}</td>
+            <td class=text-right>{{ produit.prix | number:2 }}</td>
+            <td class="text-center">{{ produit.qte[getCurrentUser().entrepot].stock + 0}}</td>
+            <td class="text-center">{{ produit.qte[getCurrentUser().entrepot].stock - produit.qte[getCurrentUser().entrepot].pret }}</td>
+            <td style="width:112px;">
+              <label for="">
+                <input type="checkbox" multi-check
+                       ng-model="produit.doPrint"
+                       ng-init="produit.doPrint = getStoredValue($index)"
+                       ng-change="produit.doPrint = !produit.doPrint; setStoredValue($index, produit.doPrint)">  Oui
+              </label>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer"></div>
+

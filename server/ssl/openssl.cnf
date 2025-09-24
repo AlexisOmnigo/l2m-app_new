@@ -1,0 +1,22 @@
+[req]
+distinguished_name = req_distinguished_name
+req_extensions     = req_ext
+
+[req_distinguished_name]
+countryName           = Country Name (2 letter code)
+countryName_default   = CA
+stateOrProvinceName   = State or Province Name (full name)
+stateOrProvinceName_default = QC
+localityName          = Locality Name (eg, city)
+localityName_default  = Quebec
+organizationName          = Organization Name (eg, company)
+organizationName_default  = BZ
+commonName            = intranet.bzinc.ca
+commonName_max        = 64
+[req_ext]
+subjectAltName = @alt_names
+
+[alt_names]
+DNS.1 = intranet.bzinc.ca
+DNS.2 = monbz.bzinc.ca
+DNS.3 = mybz.bzinc.ca

@@ -1,0 +1,122 @@
+<div class="content">
+  <center>
+
+    <div class="page">
+      <div class="row">
+        <div class="col-xs-3"><br/><br/>
+          <img style="width: 50%; height: 50%" src="/assets/images/L_2_marketing_logo-200px.png" alt="logol2m" title="Accueil" id="logo"/>
+        </div>
+        <div style="font-size: xx-large;text-align:center; ">
+          <div class="col-xs-8">
+            <table width="80%" border ="1" cellspacing="1" cellpadding="1"><tr><td><div style="color:black;font-size: 100%; background-color: red" align=center>Rapport de prêt</div></td><tr></table>
+          </div>
+        </div>
+        <div class="col-xs-3">
+          <div style="text-decoration-color: #080808; font-size:x-large;text-align:center"><br/><b>Prêt #{{infoPret.numero}}</b></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-3">
+          <div style="text-decoration-color: #080808; font-size:large;text-align:center"><br/>Date du prêt : </div>
+        </div>
+        <div class="col-xs-9">
+          <font size="3">
+            <br/><br/>
+            {{infoPret.datePret | date:"yyyy-MM-dd"}}
+          </font>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-3">
+          <div style="text-decoration-color: #080808; font-size: large;text-align:center"><br/>Client:  </div>
+        </div>
+        <div class="col-xs-9">
+          <font size="3">
+            <br/><br/>
+            {{infoPret._client.nom}}
+          </font>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-3">
+          <div style="text-decoration-color: #080808; font-size: large;text-align:center; vertical-align: middle"><br/>Nom du contact:  </div>
+        </div>
+        <div class="col-xs-9">
+          <font size="3">
+            <br/><br/>
+            {{infoPret.contactNom}}
+          </font>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-3">
+          <div style=" text-decoration-color: #080808; font-size: large;text-align:center; vertical-align: middle"><br/>Info du contact:  </div>
+        </div>
+        <div class="col-xs-9">
+          <font size="3">
+            <br/><br/>
+            {{infoPret.contactInfo}}
+          </font>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-3">
+          <div style=" text-decoration-color: #080808; font-size: large;text-align:center; vertical-align: middle"><br/>Entrepot:  </div>
+        </div>
+        <div class="col-xs-9">
+          <font size="3">
+            <br/><br/>
+            {{infoPret.entrepot}}
+          </font>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <div>
+            <br/><br/>
+            <table width="80%" border ="1" cellspacing="1" cellpadding="1" >
+              <tr>
+                <td>
+                  <div style="color:black;font-size: large; background-color: red" align=center>SKU</div>
+                </td>
+                <td>
+                  <div style="color:black;font-size: large; background-color: red" align=center>Nom</div>
+                </td>
+                <td>
+                  <div style="color:black;font-size: large; background-color: red" align=center>Sortie</div>
+                </td>
+                <td>
+                  <div style="color:black;font-size: large; background-color: red" align=center>Retour</div>
+                </td>
+              <tr>
+                <div>
+              <tr ng-repeat="item in infoItemPret" align="center">
+                <td>
+                  <font size="4">{{item._produit.sku}} </font>
+                </td>
+                <td>
+                  <font size="4">{{item._produit.nom}} </font>
+                </td>
+                <td>
+                  <font size="4">{{item.qteEmprunt}} </font>
+                </td>
+                <td>
+                  <font size="4">{{item.qteRetour}} </font>
+                </td>
+              </tr>
+          </div>
+          </table>
+        </div>
+      </div>
+    </div>
+</div>
+<br>
+<br>
+<div style="color:red">
+  VEUILLEZ NOTER QUE LES ECHANTILLONS VOUS SERONT FACTURES SI ILS NE SONT PAS RETOURNES APRES 30 JOURS<br>
+
+  PLEASE NOTE THAT THE SAMPLES WILL BE INVOICED IF NOT RETURNED WITHIN 30 DAYS
+</div>
+
+</center>
+</div>

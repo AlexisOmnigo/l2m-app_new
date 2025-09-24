@@ -1,0 +1,106 @@
+<div class="modal-header">
+  <h3>Client</h3>
+</div>
+<form role="form" ng-submit="save(client)" name="editClientForm">
+  <div class="modal-body">
+    <div class="row">
+      <div class="form-group col-lg-10 col-md-10">
+        <label for="client.nom">Nom</label>
+        <input type="text" class="form-control" ng-model="client.nom" id="client.nom" required/>
+      </div>
+      <div class="form-group col-lg-2 col-md-2">
+        <label for="client.categorie">Cat&eacute;gorie</label>
+        <select ng-model="client.categorie" ng-options="categorie for categorie in categories" class="form-control" id="client.categorie"></select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="client.adresse">Adresse</label>
+      <input type="text" class="form-control" ng-model="client.adresse" id="client.adresse"/>
+    </div>
+    <div class="row">
+      <div class="form-group col-lg-4 col-md-4">
+        <label for="client.ville">Ville</label>
+        <input type="text" class="form-control" ng-model="client.ville" id="client.ville"/>
+      </div>
+      <div class="form-group col-lg-4 col-md-4">
+        <label for="client.province">Province</label>
+        <input type="text" class="form-control" ng-model="client.province" id="client.province"/>
+      </div>
+      <div class="form-group col-lg-4 col-md-4">
+        <label for="client.codePostal">Code postal</label>
+        <input type="text" class="form-control" ng-model="client.codePostal" id="client.codePostal"/>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group col-lg-4 col-md-4">
+        <label for="client.email">Courriel  <a ng-show="client.email" ng-href="mailto:{{client.email}}"><i class="fa fa-envelope"></i></a></label>
+        <input type="text" class="form-control" ng-model="client.email" id="client.email"/>
+      </div>
+      <div class="form-group col-lg-4 col-md-4">
+        <label for="client.telephone">T&eacute;l&eacute;phone</label>
+        <input type="text" class="form-control" ng-model="client.telephone" id="client.telephone"/>
+      </div>
+      <div class="form-group col-lg-4 col-md-4">
+        <label for="client.telecopie">T&eacute;l&eacute;copie</label>
+        <input type="text" class="form-control" ng-model="client.telecopie" id="client.telecopie"/>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group col-lg-4 col-md-4">
+        <label for="client.siteweb">Site web <a target="_blank" ng-show="client.siteweb" ng-href="{{validateWebsite(client.siteweb || '')}}"><i class="fa fa-eye"></i></a></label>
+        <input type="text" class="form-control" ng-model="client.siteweb" id="client.siteweb"/>
+      </div>
+      <div class="form-group col-lg-4 col-md-4">
+        <label for="client.transporteur">Transporteur</label>
+        <input type="text" class="form-control" ng-model="client.transporteur" id="client.transporteur"/>
+      </div>
+      <div class="form-group col-lg-4 col-md-4">
+        <label for="client._vendeur">Vendeur attitré</label>
+        <select ng-model="client._vendeur" ng-options="vendor.nom for vendor in vendors track by vendor._id" class="form-control" id="client._vendeur"></select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group col-lg-6 col-md-6 col-sm-12">
+        <label for="client._estMembreDe">Banni&egravere</label>
+        <select ng-model="client._estMembreDe._id" ng-options="banniere._id as banniere.nom for banniere in bannieres" class="form-control" id="client._estMembreDe"></select>
+      </div>
+      <div class="form-group col-lg-6 col-md-6  col-sm-12">
+        <label for="client.numeroMembre">Num&eacute;ro de membre</label>
+        <input type="text" class="form-control" ng-model="client.numeroMembre" id="client.numeroMembre"/>
+      </div>
+
+    </div>
+    <hr/>
+    <div class="row">
+      <div class="col-lg-9">
+        <blockquote>
+          <div class="checkbox">
+            <label>
+              <input type="checkbox" ng-model="client.banniere">
+              <strong>&nbsp;Ce client repr&eacute;sente une banni&egrave;re</strong>
+            </label>
+          </div>
+        </blockquote>
+      </div>
+      <div class="form-group col-lg-3 col-md-2 col-sm-12">
+        <abbr for="client.frequence" title="Entrez 0 pour désactiver le rappels par courriel">
+          Fr&eacute;quence des rappels&nbsp;
+          <i class="fa fa-exclamation-circle"></i>
+        </abbr>
+        <input type="number" numbers-only min="0" max="60" class="form-control" ng-init="client.frequence = client.frequence || 0" ng-model="client.frequence" id="client.frequence"/>
+      </div>
+    </div>
+
+
+
+  </div>
+
+  <div class="modal-footer">
+    <input type="submit" class="btn btn-primary" ng-disabled="editClientForm.$invalid" value="Enregistrer"/>
+    <button type="button" class="btn btn-default" ng-click="cancel()">Annuler</button>
+  </div>
+
+</form>

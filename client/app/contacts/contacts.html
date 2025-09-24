@@ -1,0 +1,36 @@
+<!--<div ng-include="'components/navbar/navbar.html'"></div>-->
+
+<div class="container">
+  <div ng-include="'components/clientbar/clientbar.html'"></div>
+
+  <div class="view" ng-show="getClientActif()._id">
+    <table class="table table-condensed table-hover table-bordered" ng-show="getClientActif()._contacts.length">
+      <tr>
+        <th>Nom</th>
+        <th>Courriel</th>
+        <th>Bureau</th>
+        <th>Cellulaire</th>
+        <th>Fonction</th>
+        <th class="text-center">Action</th>
+      </tr>
+      <tr ng-repeat="contact in getClientActif()._contacts | orderBy:'prenom'">
+        <td>{{ contact.prenom }} {{ contact.nom }}</td>
+        <td>{{ contact.email }}</td>
+        <td>{{ contact.telBureau }}</td>
+        <td>{{ contact.telCell }}</td>
+        <td>{{ contact.fonction }}</td>
+        <td class="col-md-1 text-center">
+          <button type="button" class="btn btn-xs btn-default" ng-click="editContact(contact)" title="Modifier"><i class="fa fa-edit"></i></button>
+          <a ng-href="mailto:{{contact.email}}" class="btn btn-xs btn-default"><i class="fa fa-envelope-o"></i></a>
+          <button type="button" class="btn btn-xs btn-default" ng-click="deleteContact(contact.nom, contact)" title="Effacer"><i class="fa fa-trash"></i></button>
+          <!--<button type="button" class="btn btn-sm btn-default" ng-click="nouveauPret(contact)" title="Nouveau prêt"><i class="fa fa-thumbs-o-up"></i></button>-->
+        </td>
+      </tr>
+    </table>
+    <hr/>
+    <p>
+      <button type="button" class="btn btn-default" ng-click="editContact()"><i class="fa fa-plus"></i>&nbsp;Nouveau contact</button>
+    </p>
+  </div>
+
+</div>

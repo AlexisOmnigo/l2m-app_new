@@ -1,0 +1,79 @@
+<div class="modal-header">
+  <h3>Produit</h3>
+</div>
+
+<form role="form" ng-submit="save(produit)" name="editProduitForm">
+  <div class="modal-body">
+
+    <div class="row">
+      <div class="form-group col-lg-6 col-md-6 col-sm-12 col-xs-12">
+        <label for="produit.sku">SKU</label>
+        <input type="text" class="form-control" ng-model="produit.sku" id="produit.sku" required/>
+      </div>
+      <div class="form-group col-lg-6 col-md-6 col-sm-12 col-xs-12">
+        <label for="produit.fournisseur">Fournisseur</label>
+        <select id="produit.fournisseur" ng-model="produit._fournisseur._id" ng-options="fournisseur._id as fournisseur.nom for fournisseur in fournisseurs" class="form-control" required></select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="produit.nom">Nom</label>
+      <input type="text" class="form-control" ng-model="produit.nom" id="produit.nom" required/>
+    </div>
+    <div class="form-group">
+      <label for="produit.description">Description</label>
+      <textarea class="form-control" rows="4" ng-model="produit.description" id="produit.description"></textarea>
+    </div>
+
+    <div class="row">
+      <div class="form-group col-lg-3 col-md-3">
+        <label for="produit.page">Page</label>
+        <input type="datetime" class="form-control" ng-model="produit.page" id="produit.page"/>
+      </div>
+      <div class="form-group col-lg-3 col-md-3">
+        <label for="produit.prix">Prix</label>
+        <input type="number" step="0.01" class="form-control" ng-model="produit.prix" id="produit.prix"/>
+      </div>
+      <div class="form-group col-lg-3 col-md-3">
+        <label for="produit.qte.qbc">Quantit&eacute; total &agrave; QBC</label>
+        <input type="number" class="form-control" ng-model="produit.qte.qbc.stock"
+               ng-init="produit.qte.qbc.stock = produit.qte.qbc.stock || 0" id="produit.qte.qbc"/>
+      </div>
+      <div class="form-group col-lg-3 col-md-3">
+        <label for="produit.qte.mtl">Quantit&eacute; total &agrave; MTL</label>
+        <input type="number" class="form-control" ng-model="produit.qte.mtl.stock"
+               ng-init="produit.qte.mtl.stock = produit.qte.mtl.stock || 0" id="produit.qte.mtl"/>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group col-lg-offset-6 col-md-offset-6 col-lg-3 col-md-3">
+        <label for="produit.pret.qbc">Quantit&eacute; en pr&ecirc;t &agrave; QBC</label>
+        <input type="number" class="form-control" ng-model="produit.qte.qbc.pret"
+               ng-init="produit.qte.qbc.pret = produit.qte.qbc.pret || 0"  id="produit.pret.qbc"/>
+      </div>
+      <div class="form-group col-lg-3 col-md-3">
+        <label for="produit.pret.mtl">Quantit&eacute; en pr&ecirc;t &agrave; MTL</label>
+        <input type="number" class="form-control" ng-model="produit.qte.mtl.pret"
+               ng-init="produit.qte.mtl.pret = produit.qte.mtl.pret || 0"  id="produit.pret.mtl"/>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group col-lg-offset-6 col-md-offset-6 col-lg-3 col-md-3">
+        <label for="produit.dispo.qbc">Quantit&eacute; disponible &agrave; QBC</label>
+        <input type="number" class="form-control" ng-value="produit.qte.qbc.stock - produit.qte.qbc.pret" id="produit.dispo.qbc" readonly/>
+      </div>
+      <div class="form-group col-lg-3 col-md-3">
+        <label for="produit.dispo.mtl">Quantit&eacute; disponible &agrave; MTL</label>
+        <input type="number" class="form-control" ng-value="produit.qte.mtl.stock - produit.qte.mtl.pret" id="produit.dispo.mtl" readonly/>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <input type="submit" class="btn btn-primary" ng-disabled="editProduitForm.$invalid" value="Enregistrer"/>
+    <button type="button" class="btn btn-default" ng-click="cancel()">Annuler</button>
+  </div>
+
+</form>

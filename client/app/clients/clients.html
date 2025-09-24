@@ -1,0 +1,55 @@
+<!--<div ng-include="'components/navbar/navbar.html'"></div>-->
+
+<div class="container">
+  <div ng-include="'components/clientbar/clientbar.html'"></div>
+
+  <div class="view" ng-show="getClientActif()._id">
+    <div class="well">
+      <div ng-hide="getClientActif().active" class="row">
+        <div class="col-xs-12">
+          <div class="well-sm alert alert-danger">
+
+            <strong>
+              Ce client est inactif.
+            </strong>
+            <div class="pull-right">
+              <button class="btn btn-xs btn-warning" ng-click="enableClient('Êtes-vous certain de vouloir activer', getClientActif().nom)" title="Activer">
+                <i class="fa fa-asterisk"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div ng-show="getClientActif().active" class="pull-right">
+        <button class="btn btn-danger btn-xs" ng-click="deleteClient(getClientActif().nom)"><i class="fa fa-times"></i></button>
+      </div>
+      <!--<div class="clearfix"></div>-->
+      <p>Nom : <strong>{{ getClientActif().nom }}</strong></p>
+      <p ng-show="getClientActif().adresse || getClientActif().ville || getClientActif().province || getClientActif().codePostal">Adresse :
+        <strong>
+          {{ getClientActif().adresse }}<span ng-show="getClientActif().ville">, {{ getClientActif().ville }}</span><span ng-show="getClientActif().province">, {{ getClientActif().province }}</span><span ng-show="getClientActif().codePostal">, {{ getClientActif().codePostal }}</span>
+        </strong>
+      </p>
+      <p ng-show="getClientActif().telephone">T&eacute;l&eacute;phone : <strong>{{ getClientActif().telephone }}</strong></p>
+      <p ng-show="getClientActif().telecopie">T&eacute;l&eacute;copie : <strong>{{ getClientActif().telecopie }}</strong></p>
+      <p ng-show="getClientActif().email">Courriel : <strong>{{ getClientActif().email }}</strong>&nbsp;<a ng-href="mailto:{{ getClientActif().email }}" class="btn btn-default btn-xs"><i class="fa fa-envelope"></i></a></p>
+      <p ng-show="getClientActif().siteweb">Site web: <strong>{{ getClientActif().siteweb }}</strong>&nbsp;<a target="_blank" class="btn btn-default btn-xs" ng-href="{{validateWebsite()}}" ng-attr-title="{{getClientActif().siteweb}}"><i class="fa fa-eye"></i></a></p>
+      <p ng-show="getClientActif().transporteur">Transporteur et num&eacute;ro de compte : <strong>{{ getClientActif().transporteur }}</strong></p>
+      <p ng-show="getClientActif().frequence">Fr&eacute;quence des rappels par courriel : <strong>{{ getClientActif().frequence }}&nbsp;jours</strong></p>
+      <p ng-show="getClientActif()._estMembreDe">Membre de la banni&egrave;re : <strong>{{ getClientActif()._estMembreDe.nom }}</strong> (#<strong>{{ getClientActif().numeroMembre }}</strong>)</p>
+      <p ng-show="getClientActif().categorie">Cat&eacute;gorie : <strong>{{ getClientActif().categorie }}</strong></p>
+      <p ng-show="getClientActif()._vendeur">Vendeur attitr&eacute; : <strong>{{ getClientActif()._vendeur.nom }}</strong> <a ng-show="getClientActif()._vendeur.email" ng-href="mailto:{{ getClientActif()._vendeur.email}}" class="btn btn-default btn-xs"><i class="fa fa-envelope"></i></a></p>
+      <h3 ng-show="getClientActif().banniere"><span class="label label-info"><i>Ce client repr&eacute;sente une banni&egrave;re</i></span></h3>
+    </div>
+
+    <button type="button" class="btn btn-default" ng-click="editClient()">
+      <i class="fa fa-edit"></i>&nbsp;Modifier
+    </button>
+
+    <a class="btn btn-default" ng-href="http://maps.google.com/?q={{ getClientActif().adresse }} {{ getClientActif().ville }} {{ getClientActif().province }} {{ getClientActif().codePostal }}" target="Carte">
+      <i class="fa fa-map-marker"></i>&nbsp;Voir sur la carte
+    </a>
+  </div>
+
+
+</div>

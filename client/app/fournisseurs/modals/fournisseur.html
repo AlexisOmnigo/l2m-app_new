@@ -1,0 +1,70 @@
+<div class="modal-header">
+  <h3>Fournisseur</h3>
+</div>
+
+<form role="form" ng-submit="save(fournisseur)" name="editFournisseurForm">
+  <div class="modal-body">
+    <div class="form-group">
+      <div class="row">
+        <div class="col-xs-7" >
+          <label for="fournisseur.nom">Nom</label>
+          <input type="text" class="form-control" ng-model="fournisseur.nom" id="fournisseur.nom" required/>
+        </div>
+        <div class="col-xs-5" >
+          <label for="fournisseur.web">Site web:</label>
+          <input type="text" class="form-control" ng-model="fournisseur.web" id="fournisseur.web" />
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="fournisseur.adresse">Adresse</label>
+      <input type="text" class="form-control" ng-model="fournisseur.adresse" id="fournisseur.adresse" />
+      <div class="row">
+        <div class="col-xs-8" >
+          <label for="fournisseur.ville">Ville</label>
+          <input type="text" class="form-control" ng-model="fournisseur.ville" id="fournisseur.ville" />
+        </div>
+        <div class="col-xs-4" >
+          <label for="fournisseur.cp">Code postal:</label>
+          <input type="text" class="form-control" ng-model="fournisseur.cp" id="fournisseur.cp" />
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="fournisseur.courriel">Courriel général:</label>
+      <input type="text" class="form-control" ng-model="fournisseur.courriel" id="fournisseur.courriel" />
+    </div>
+    <div class="form-group">
+      <div class="row">
+        <div class="col-xs-6" >
+          <label for="fournisseur.telephone">Téléphone:</label>
+          <input type="text" class="form-control" ng-model="fournisseur.telephone" id="fournisseur.telephone" />
+        </div>
+        <div class="col-xs-6" >
+          <label for="fournisseur.fax">Fax:</label>
+          <input type="text" class="form-control" ng-model="fournisseur.fax" id="fournisseur.fax" />
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="fournisseur.note">Note:</label>
+      <textarea rows="3" type="text" class="form-control" ng-model="fournisseur.note" id="fournisseur.note"></textarea>
+    </div>
+    <div class="form-group">
+      <label for="fournisseur.logo">Logo</label>
+      <input type="text" class="form-control" ng-model="fournisseur.logo" id="fournisseur.logo"/>
+    </div>
+    <div class="form-group">
+      <div class="checkbox">
+        <label>
+          <input type="checkbox" ng-model="fournisseur.active">
+          <strong>Actif</strong>
+        </label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <input type="submit" class="btn btn-primary" ng-disabled="editFournisseurForm.$invalid" value="Enregistrer"/>
+      <button type="button" class="btn btn-default" ng-click="cancel()">Annuler</button>
+    </div>
+  </div>
+</form>

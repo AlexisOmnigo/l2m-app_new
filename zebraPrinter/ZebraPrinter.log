@@ -1,0 +1,3 @@
+{"level":"info","message":"Starting up... @ Mon Jan 16 2023 10:39:32 GMT-0500 (Est)","timestamp":"2023-01-16T15:39:32.016Z"}
+{"level":"info","message":"Starting up... @ Mon Jan 16 2023 10:41:34 GMT-0500 (Est)","timestamp":"2023-01-16T15:41:34.573Z"}
+{"level":"info","message":"New job: {\"username\":\"kouly@l2marketing.ca\",\"sku\":\"0011-03BK\",\"page\":0,\"price\":\"137.28\",\"quantity\":1,\"qbc\":false,\"mtl\":true} @ Mon Jan 16 2023 10:41:40 GMT-0500 (Est)","timestamp":"2023-01-16T15:41:40.922Z"}

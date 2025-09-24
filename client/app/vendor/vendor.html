@@ -1,0 +1,47 @@
+<div class="container">
+  <div class="row row-search">
+    <div class="col-xs-12">
+      <h3 class="titre-page">Client</h3>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-xs-6">
+      <table class="table table-condensed table-hover table-bordered">
+        <thead>
+        <tr>
+          <th>Nom du vendeur</th>
+          <th>Courriel</th>
+          <th>Téléphone</th>
+          <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr ng-repeat="vendor in vendors"  ng-class="{strikeout: !(vendor.active)}">
+          <td>{{ vendor.nom }}</td>
+          <td>{{ vendor.email }}</td>
+          <td>{{ vendor.telephone }}</td>
+          <td class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+            <button type="button" class="btn btn-xs btn-default" ng-click="editVendor(vendor, $index)" title="Modifier"><i class="fa fa-edit"></i></button>
+            <button type="button" class="btn btn-xs btn-default" ng-click="disableVendor(vendor.nom, vendor, $index)" title="D&eacute;sactiver"><i class="fa fa-ban"></i></button>
+          </td>
+        </tr>
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+
+
+
+  <hr/>
+
+  <div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="">
+        <button type="button" class="btn btn-default" ng-click="editVendor()"><i class="fa fa-plus"></i>&nbsp;Nouveau</button>
+      </div>
+    </div>
+  </div>
+</div>

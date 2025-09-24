@@ -1,0 +1,161 @@
+<div class="modal-header">
+  <button type="button" ng-click="cancel()" class="close">&times;</button>
+  <div class="row">
+    <div class="form-group col-lg-10 col-md-10">
+      <h3>Pr&ecirc;t # {{ pret.numero }}</h3>
+    </div>
+
+    <div class="form-group col-lg-2 col-md-2">
+      <button class="btn btn-sm btn-default" ng-click="ouvrirRapportPret()"><i class="glyphicon glyphicon-print"></i> Imprimer </button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-body pret-modal">
+  <form role="form" name="editPretForm">
+
+    <div class="row">
+      <div class="form-group col-lg-6 col-md-6">
+        <div>
+          <span>Date du pr&ecirc;t: <strong>{{ pret.datePret | date:'dd-MM-yyyy' }}</strong></span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="row">
+      <div class="form-group col-lg-6 col-md-6">
+        <label for="pret.rappel.email">Courriel pour les rappels</label>
+        <input type="text" class="form-control" ng-model="pret.rappel.email" id="pret.rappel.email"/>
+      </div>
+      <div class="form-group col-lg-2 col-md-2">
+        <label for="pret.rappel.frequence" title="En jours. Entrez 0 pour désactiver le rappels par courriel">
+          Fr&eacute;quence&nbsp;<i class="fa fa-exclamation-circle"></i>
+        </label>
+        <input type="number" min="0" max="60" class="form-control" ng-model="pret.rappel.frequence" ng-change="updateProchainRappel()" id="pret.rappel.frequence"/>
+      </div>
+      <div class="form-group col-lg-4 col-md-4">
+        <label for="pret.rappel.prochain">Date du prochain rappel</label>
+        <input type="email" class="form-control" value="{{ pret.rappel.prochain | date:'dd-MM-yyyy' }}" id="pret.rappel.prochain" readonly/>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-sm-8">
+        <div class="input-group">
+          <span class="input-group-addon">Nom du contact</span>
+          <input type="text" class="form-control" ng-model="pret.contactNom" id="pret.contactNom"/>
+        </div>
+      </div>
+
+      <div class="col-sm-4">
+        <div class="input-group">
+          <span class="input-group-btn">
+            <a class="btn btn-default" ng-click="remplirContact(selectedContact)"><i class="fa fa-arrow-left"></i>&nbsp;<i class="fa fa-user"></i></a>
+          </span>
+          <select ng-model="selectedContact" ng-options="contact.prenom + ' ' + contact.nom for contact in client._contacts" class="form-control"></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="row row-pad">
+      <div class="col-sm-8">
+        <div class="input-group">
+          <span class="input-group-addon">Info du contact&nbsp;</span>
+          <input type="text" class="form-control" ng-model="pret.contactInfo" id="pret.contactInfo"/>
+        </div>
+      </div>
+      <div class="col-sm-4">
+        <div class="input-group">
+          <span class="input-group-addon">Entrepôt</span>
+          <input type="text" class="form-control" ng-model="pret.entrepot" ng-disabled="true">
+        </div>
+      </div>
+    </div>
+
+  </form>
+
+  <hr/>
+
+  <form role="form" ng-submit="addItem(item)" name="addItemForm">
+    <div class="row">
+      <div class="form-group col-lg-2 col-md-2">
+        <div class="input-group">
+          <span class="input-group-addon">Qt&eacute;</span>
+          <input type="number" class="form-control" ng-model="item.qteEmprunt" id="item.qteEmprunt"/>
+        </div>
+      </div>
+      <div class="form-group col-lg-5 col-md-8">
+        <div class="input-group">
+          <span class="input-group-addon"><i class="fa fa-barcode"></i>&nbsp;SKU</span>
+          <input type="text" class="form-control" ng-model="item.sku" id="item.sku"
+                 typeahead="produit.sku for produit in getProduits($viewValue) | filter:$viewValue"
+                 typeahead-wait-ms="500" typeahead-on-select="selectProduit($item)" typeahead-editable="true"
+                 typeahead="produit.sku for produit in getProduits($viewValue) | filter:$viewValue"
+                 typeahead-wait-ms="500" typeahead-editable="true"
+            />
+        </div>
+      </div>
+      <div class="form-group col-lg-2 col-md-2">
+        <input type="submit" class="btn btn-primary" ng-disabled="addItemForm.$invalid" value="Ajouter" />
+      </div>
+    </div>
+  </form>
+
+  <hr/>
+
+  <div ng-hide="items.length">
+    <strong>Aucun item</strong>
+  </div>
+
+  <table class="table table-condensed table-bordered table-hover" ng-show="items.length">
+    <tr>
+      <th class="col-md-2">SKU</th>
+      <th class="col-md-7">Nom</th>
+      <th class="col-md-1 text-center">Sorti</th>
+      <th class="col-md-1 text-center">Retour</th>
+      <th class="col-md-1"></th>
+    </tr>
+    <tr ng-repeat="item in items">
+      <td>{{ item._produit.sku }}</td>
+      <td>{{ item._produit.nom }}</td>
+
+      <td class="text-center">
+        <span ng-hide="modif[$index]">
+          {{ item.qteEmprunt || 0 }}
+        </span>
+        <span ng-show="modif[$index]">
+          <input type="number" class="form-control input-sm" ng-model="item.modifEmprunt" ng-init="item.modifEmprunt = item.qteEmprunt"/>
+        </span>
+      </td>
+
+      <td class="text-center">
+        <span ng-hide="modif[$index]">
+          {{ item.qteRetour || 0 }}
+        </span>
+        <span ng-show="modif[$index]">
+          <input type="number" class="form-control input-sm" ng-model="item.modifRetour" ng-init="item.modifRetour = item.qteRetour"/>
+        </span>
+      </td>
+
+      <td>
+        <span ng-hide="modif[$index]">
+          <button class="btn btn-default btn-xs" title="Retour complet" ng-click="retourTout(item, $index)" ng-disabled="item.qteEmprunt <= item.qteRetour"><i class="fa fa-reply-all fa-fw"></i></button>
+          <button class="btn btn-default btn-xs" title="Modifier" ng-click="modif[$index] = true"><i class="fa fa-exclamation fa-fw"></i></button>
+        </span>
+        <span ng-show="modif[$index]">
+          <button class="btn btn-default btn-xs" title="Enregistrer" ng-click="saveModif(item, $index)"><i class="fa fa-save fa-fw"></i></button>
+          <button class="btn btn-default btn-xs" title="Annuler" ng-click="modif[$index] = false"><i class="fa fa-close fa-fw"></i></button>
+        </span>
+      </td>
+    </tr>
+  </table>
+
+</div>
+
+<div class="modal-footer">
+  <button class="btn btn-primary" ng-disabled="editPretForm.$invalid"  ng-click="save(pret)">Enregistrer</button>
+  <button type="button" class="btn btn-default" ng-click="cancel()">Annuler</button>
+
+</div>
+

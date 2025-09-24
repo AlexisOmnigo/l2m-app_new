@@ -1,0 +1,61 @@
+<!--<div ng-include="'components/navbar/navbar.html'"></div>-->
+
+<div class="container page-fournisseurs">
+  <div class="row row-search">
+    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+      <h3 class="titre-page">Fournisseurs</h3>
+      <span></span>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-5 col-md-8 col-sm-12 col-xs-12">
+      <table class="table table-condensed table-bordered table-hover">
+        <tr>
+          <th>Nom du fournisseur</th>
+          <th>Action</th>
+        </tr>
+        <tr ng-repeat="fournisseur in fournisseurs">
+          <td ng-class="{strike: !fournisseur.active, active:fournisseur._id===idSelectedFourn}" ng-click="getContacts(fournisseur); setSelected(fournisseur._id)">{{ fournisseur.nom }}</td>
+          <td class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+            <button type="button" class="btn btn-xs btn-default" ng-click="editFournisseur(fournisseur, $index)" title="Modifier"><i class="fa fa-edit"></i></button>
+            <button type="button" class="btn btn-xs btn-default" ng-click="disableFournisseur(fournisseur.nom, fournisseur)" title="D&eacute;sactiver"><i class="fa fa-ban"></i></button>
+          </td>
+        </tr>
+      </table>
+      <hr/>
+      <div class="row">
+        <div class="col-lg-5 col-md-8 col-sm-12 col-xs-12">
+          <div class="">
+            <button type="button" class="btn btn-default" ng-click="editFournisseur()"><i class="fa fa-plus"></i>&nbsp;Nouveau fournisseur</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7 col-md-8 col-sm-12 col-xs-12">
+      <table class="table table-condensed table-bordered table-hover">
+        <tr>
+          <th>Nom du contact</th>
+          <th>Courriel</th>
+          <th>Téléphone</th>
+          <th>Action</th>
+        </tr>
+        <tr ng-repeat="contact in _ContactsFournisseur">
+          <td class="col-lg-2 col-md-2 col-sm-2 col-xs-2">{{ contact.name }}</td>
+          <td class="col-lg-2 col-md-2 col-sm-2 col-xs-2"> {{contact.email}}</td>
+          <td class="col-lg-2 col-md-2 col-sm-2 col-xs-2">{{contact.numcomp}}</td>
+          <td class="col-lg-1 col-md-1 col-sm-1 col-xs-1">
+            <button type="button" class="btn btn-xs btn-default" ng-click="editContact(contact, $index)" title="Modifier"><i class="fa fa-edit"></i></button>
+            <button type="button" class="btn btn-xs btn-default" ng-click="deleteContact(contact.name, contact)" title="Supprimer"><i class="fa fa-ban"></i></button>
+          </td>
+        </tr>
+      </table>
+      <hr/>
+    </div>
+    <div class="col-lg-7 col-md-8 col-sm-12 col-xs-12">
+      <div class="">
+        <button id="btnAjouterContact" type="button" class="btn btn-default" ng-click="editContact()"><i class="fa fa-plus"></i>&nbsp;Nouveau contact</button>
+      </div>
+    </div>
+  </div>
+</div>
+

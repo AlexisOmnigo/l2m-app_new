@@ -1,0 +1,37 @@
+<!--<div ng-include="'components/navbar/navbar.html'"></div>-->
+
+<div class="container page-admin">
+  <p>The delete user and user index api routes are restricted to users with the 'admin' role.</p>
+  <ul class="list-group">
+    <li class="list-group-item" ng-repeat="user in users">
+        <strong>{{user.name}}</strong><br>
+        <span class="text-muted">{{user.email}}</span>
+        <a ng-click="delete(user)" class="trash"><span class="glyphicon glyphicon-trash pull-right"></span></a>
+    </li>
+  </ul>
+
+  <div class="well">
+    <form class="form" name="form" ng-submit="createUser(form)" novalidate>
+      <h3>Nouvel usager</h3>
+      <div class="form-group">
+        <label for="new.name">Nom</label>
+        <input type="text" class="form-control" ng-model="new.name" id="new.name"/>
+      </div>
+      <div class="form-group">
+        <label for="new.email">Courriel (login)</label>
+        <input type="email" class="form-control" ng-model="new.email" id="new.email"/>
+      </div>
+      <div class="form-group">
+        <label for="new.password">Mot de passe</label>
+        <input type="text" class="form-control" ng-model="new.password" id="new.password"/>
+      </div>
+      <div class="form-group">
+        <label for="new.role">R&ocirc;le</label>
+        <input type="text" class="form-control" ng-model="new.role" id="new.role"/>
+      </div>
+
+      <button class="btn btn-primary" type="submit">Cr&eacute;er</button>
+
+    </form>
+  </div>
+</div>

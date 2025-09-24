@@ -1,0 +1,325 @@
+listening
+__
+listening
+
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+__
+__
+__
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+__
+__
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+__
+__
+__
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+__
+__
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+__
+__
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+__
+__
+__
+__
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+listening
+__
+__
+__
+Terminer le programme de commandes (O/N)ÿ? 
+C:\ZebraPrinter>node ZebraPrinter.js 
+im listening
+Printing
+printing @ mtl... 

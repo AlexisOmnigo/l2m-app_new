@@ -1,0 +1,47 @@
+<!--<div ng-include="'components/navbar/navbar.html'"></div>-->
+
+<div class="container">
+  <div ng-include="'components/clientbar/clientbar.html'"></div>
+
+  <div class="view">
+    <table class="table table-condensed table-hover table-bordered" ng-show="escomptes.length">
+      <thead>
+        <tr>
+          <th style="width:45%">Nom</th>
+          <th class="text-center" style="width:5%">Logo</th>
+          <th style="width:15%"># Client</th>
+          <th style="width:15%"># Escompte</th>
+          <th class="text-center">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="escompte in escomptes">
+          <td>
+            {{escompte._fournisseur.nom}}
+          </td>
+          <td>
+            <span class="pull-right"><img style="width: 25px !important;" ng-src="{{ escompte._fournisseur.logo }}" title="{{ escompte._fournisseur.nom }}"/></span>
+          </td>
+          <td>
+            {{escompte.numero}}
+          </td>
+          <td>
+            {{escompte.escompte}}
+          </td>
+          <td class="col-md-1 text-center">
+            <button type="button" class="btn btn-xs btn-default" ng-click="editEscompte(escompte)" title="Modifier"><i class="fa fa-edit"></i></button>
+            <!--<a ng-href="mailto:{{contact.email}}" class="btn btn-xs btn-default"><i class="fa fa-envelope-o"></i></a>-->
+            <button type="button" class="btn btn-xs btn-default" ng-click="deleteEscompte(escompte._fournisseur.nom, escompte )" title="Effacer"><i class="fa fa-trash"></i></button>
+            <!--<button type="button" class="btn btn-sm btn-default" ng-click="nouveauPret(contact)" title="Nouveau prêt"><i class="fa fa-thumbs-o-up"></i></button>-->
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+    <hr/>
+    <p>
+      <button type="button" class="btn btn-default" ng-click="editEscompte()"><i class="fa fa-plus"></i>&nbsp;Nouveau fournisseur</button>
+    </p>
+  </div>
+
+</div>

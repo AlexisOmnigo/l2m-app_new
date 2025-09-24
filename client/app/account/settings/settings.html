@@ -1,0 +1,71 @@
+<!--<div ng-include="'components/navbar/navbar.html'"></div>-->
+
+<div class="container page-settings">
+
+  <div class="row">
+    <div class="col-lg-offset-4 col-lg-4
+                col-md-offset-4 col-md-4
+                col-sm-offset-2 col-sm-8
+                col-xs-12 well">
+      <h3>Entrep&ocirc;t actif</h3>
+      <hr/>
+      <div class="form-group btn-entrepot">
+        <div class="btn-group" ng-click="setEntrepot(user.entrepot)">
+          <label class="btn btn-info" ng-model="user.entrepot" btn-radio="'qbc'">QBC</label>
+          <label class="btn btn-info" ng-model="user.entrepot" btn-radio="'mtl'">MTL</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" ng-hide="false">
+    <div class="col-lg-offset-4 col-lg-4
+                col-md-offset-4 col-md-4
+                col-sm-offset-2 col-sm-8
+                col-xs-12 well">
+      <h3>Changement de mot de passe</h3>
+      <hr/>
+      <form class="form" name="form" ng-submit="changePassword(form)" novalidate>
+
+        <div class="form-group">
+          <label>Mot de passe actuel</label>
+
+          <input type="password" name="password" class="form-control" ng-model="user.oldPassword"
+                 mongoose-error/>
+          <p class="help-block" ng-show="form.password.$error.mongoose">
+              {{ errors.other }}
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label>Nouveau mot de passe</label>
+
+          <input type="password" name="newPassword" class="form-control" ng-model="user.newPassword"
+                 ng-minlength="7" ng-pattern="/((?=.*[@#$%_=\-])(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{7})/"
+                 required/>
+          <p class="help-block"
+             ng-show="(form.newPassword.$error.minlength || form.newPassword.$error.required || form.newPassword.$invalid) && (!form.newPassword.$pristine || submitted)">
+            Minimum 7 caractères avec au moins une lettre majuscule, une lettre minuscule, un chiffre et un des caractères spéciaux suivant:@#$%=-_
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label>Confirmer mot de passe</label>
+
+          <input type="password" name="confPassword" class="form-control" ng-model="user.confPassword"
+                 ng-minlength="7"
+                 required/>
+          <p class="help-block"
+             ng-show="(user.newPassword != user.confPassword) && (!form.confPassword.$pristine || submitted)">
+            Mots de passe différent
+          </p>
+        </div>
+
+        <p class="help-block"> {{ message }} </p>
+
+        <button class="btn btn-primary" type="submit">Enregistrer</button>
+      </form>
+    </div>
+  </div>
+
+</div>
